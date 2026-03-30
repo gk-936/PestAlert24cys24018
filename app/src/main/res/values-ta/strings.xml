@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">பெஸ்ட்அலர்ட்</string>
+    <string name="title_dashboard">டாஷ்போர்டு</string>
+    <string name="title_reports">அறிக்கைகள்</string>
+    <string name="title_map">வரைபடம்</string>
+    <string name="title_settings">அமைப்புகள்</string>
+
+    <string name="label_crop">பயிர் பெயர்</string>
+    <string name="label_pest">பூச்சி பெயர்</string>
+    <string name="label_severity">தீவிர நிலை</string>
+    <string name="label_location">இடம்</string>
+    <string name="label_evidence">காட்சி சான்று</string>
+
+    <string name="btn_generate_report">அறிக்கையை உருவாக்கு</string>
+    <string name="btn_cancel">ரத்து செய்</string>
+    <string name="btn_capture">புகைப்படம் எடு</string>
+
+    <string name="severity_low">குறைந்த</string>
+    <string name="severity_mild">மிதமான</string>
+    <string name="severity_alert">எச்சரிக்கை</string>
+    <string name="severity_high">அதிக</string>
+    <string name="severity_critical">மிகவும் தீவிரம்</string>
+
+    <string name="field_intelligence">புல உளவுத்துறை</string>
+    <string name="recent_observations">சமீபத்திய அவதானிப்புகள்</string>
+    <string name="network_status">பிணைய நிலை</string>
+    <string name="active_alerts">செயலில் உள்ள எச்சரிக்கைகள்</string>
+</resources>

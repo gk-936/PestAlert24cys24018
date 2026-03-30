@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PestAlert - Report History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#002204",
+              "surface-variant": "#e2e2e2",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#40493d",
+              "on-primary": "#ffffff",
+              "on-primary-container": "#cbffc2",
+              "secondary": "#77574d",
+              "background": "#f9f9f9",
+              "surface-container-highest": "#e2e2e2",
+              "on-tertiary-fixed-variant": "#7f2448",
+              "tertiary-fixed": "#ffd9e2",
+              "secondary-fixed-dim": "#e7bdb1",
+              "primary-fixed-dim": "#88d982",
+              "on-secondary-container": "#795950",
+              "surface-container-high": "#e8e8e8",
+              "on-error": "#ffffff",
+              "on-background": "#1a1c1c",
+              "primary": "#0d631b",
+              "tertiary-container": "#b14b6f",
+              "surface-tint": "#1b6d24",
+              "on-secondary-fixed-variant": "#5d4037",
+              "outline-variant": "#bfcaba",
+              "on-error-container": "#93000a",
+              "tertiary": "#923357",
+              "surface": "#f9f9f9",
+              "primary-fixed": "#a3f69c",
+              "on-tertiary-container": "#ffedf0",
+              "surface-bright": "#f9f9f9",
+              "outline": "#707a6c",
+              "surface-dim": "#dadada",
+              "error-container": "#ffdad6",
+              "secondary-container": "#fed3c7",
+              "inverse-primary": "#88d982",
+              "surface-container": "#eeeeee",
+              "inverse-on-surface": "#f0f1f1",
+              "tertiary-fixed-dim": "#ffb1c7",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "primary-container": "#2e7d32",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#f3f3f4",
+              "on-secondary-fixed": "#2c160e",
+              "on-primary-fixed-variant": "#005312",
+              "on-surface": "#1a1c1c",
+              "on-tertiary-fixed": "#3f001c",
+              "inverse-surface": "#2f3131",
+              "secondary-fixed": "#ffdbd0"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Lexend', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9f9]/80 dark:bg-[#1a1c1c]/80 backdrop-blur-md flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#0d631b] dark:text-[#a3f69c] text-2xl" data-icon="eco">eco</span>
+<span class="text-[#0d631b] dark:text-[#a3f69c] font-black italic text-xl tracking-tight">PestAlert</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed shadow-sm active:scale-95 duration-150">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a friendly middle-aged man with a warm smile, outdoor natural lighting, soft focus agricultural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeI_8LqL0ai-f0TH4QyxzwuYCc0mTJZEFEWR1B2JNaEs7Uf0lOrQoErQn_sqtcsfZtTYPeeiI-KsD12m5yGCu7J3MbE6fixLa92onqbCrMo3KtonOTevf4752xa0jIxe-sKUISBxoI5NUnHWIQxF09gnBmFsZRM3TWZqRaat8m1HTDyTUPQ7tNYjrTnU31BQhTKxGwxu1P_XlhJ5uFA5qvrymWf7I44uKHoXitSLYYm1J8UeHItBHf7boyufaB3PFegHuyfyjt91rX"/>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-6 max-w-4xl mx-auto">
+<!-- Header Section -->
+<div class="mb-8">
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight leading-tight">Report History</h1>
+<p class="text-on-surface-variant mt-2 text-lg">Detailed record of your field observations and pest occurrences.</p>
+</div>
+<!-- Search & Filter Bar -->
+<div class="flex flex-col gap-4 mb-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary transition-all text-on-surface placeholder:text-outline" placeholder="Search reports or crops..." type="text"/>
+<div class="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-focus-within:scale-x-100 transition-transform duration-300"></div>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-full font-medium active:scale-95 duration-150 shrink-0">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                    By Date
+                </button>
+<button class="flex items-center gap-2 bg-surface-container-low text-on-surface-variant px-4 py-2 rounded-full font-medium hover:bg-surface-container-high transition-colors active:scale-95 duration-150 shrink-0">
+<span class="material-symbols-outlined text-sm" data-icon="potted_plant">potted_plant</span>
+                    By Crop
+                </button>
+<button class="flex items-center gap-2 bg-surface-container-low text-on-surface-variant px-4 py-2 rounded-full font-medium hover:bg-surface-container-high transition-colors active:scale-95 duration-150 shrink-0">
+<span class="material-symbols-outlined text-sm" data-icon="priority_high">priority_high</span>
+                    By Severity
+                </button>
+<button class="flex items-center gap-2 bg-surface-container-low text-on-surface-variant px-4 py-2 rounded-full font-medium hover:bg-surface-container-high transition-colors active:scale-95 duration-150 shrink-0">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    More Filters
+                </button>
+</div>
+</div>
+<!-- Reports List -->
+<div class="space-y-4">
+<!-- Report Card 1: Critical -->
+<div class="bg-surface-container-lowest rounded-full p-4 flex items-center gap-4 group hover:bg-surface-container-low transition-all duration-300 cursor-pointer shadow-sm">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img alt="Paddy Pest" class="w-full h-full object-cover" data-alt="macro photograph of a small brown insect damaging a green rice plant leaf, high detail, sharp focus, natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMbACLGqYbHMH3pGJCb4zyA06HYTd4mxunGPK3iqTPlFAKsn9ttWn_41MuemfnTCU8g1AgN7DHfHZw6OTAXx8g2UOWcvM_t905nPvsahnotxNPDvxl4Lz7oSm0IoOJ5eO36q4MELZdlcXRSzlB9jVtURgrvqx0uTwveylBCqhwrntcBPImBliP_JnK58AZoItdkdQbV1pc8HSfJKrLNFAIS1kupjdsoAYkMHwyFgj7DKlQzjSWMpvxzYfGKEr461xh0y4fqYrxEr3x"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Paddy</h3>
+<p class="text-sm text-on-surface-variant font-medium">Oct 12, 2025</p>
+</div>
+<span class="bg-error text-on-error px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Critical</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-base" data-icon="location_on">location_on</span>
+<span class="text-sm">West Field, Block C</span>
+</div>
+</div>
+<div class="pr-2">
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Report Card 2: Warning -->
+<div class="bg-surface-container-lowest rounded-full p-4 flex items-center gap-4 group hover:bg-surface-container-low transition-all duration-300 cursor-pointer shadow-sm">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img alt="Coconut Pest" class="w-full h-full object-cover" data-alt="close-up of a coconut palm frond with yellowing spots and small white pests underneath, tropical sunlight filtering through" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYskwJ42JvysDoGcpMiycPN85ar4lkAjLW6gweO5YzHZEccjh4v8boD8wvZ3YIw9DK48TvUGvxHopi8vSmCPmfyuoS-C6soqt8m0Ez7pfqAlQoGebxKOvzkkTUCe-Qt4KLUuPgCTTdSPaYE2Sz8Z41LBKWskiqiFFaTxl8legOeZzReKtXcuNuN0Lb5ByTSlV53bsXx-QtgQlOUGm_CX6N7NxJVQbSIviLfZe-NyWOvUUOXl48S8XO6OsIUJyFRekgossKmYmkcJcY"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Coconut</h3>
+<p class="text-sm text-on-surface-variant font-medium">Oct 10, 2025</p>
+</div>
+<span class="bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Warning</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-base" data-icon="location_on">location_on</span>
+<span class="text-sm">North Grove, Sector 2</span>
+</div>
+</div>
+<div class="pr-2">
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Report Card 3: Stable -->
+<div class="bg-surface-container-lowest rounded-full p-4 flex items-center gap-4 group hover:bg-surface-container-low transition-all duration-300 cursor-pointer shadow-sm">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img alt="Tomato Health" class="w-full h-full object-cover" data-alt="healthy vibrant green tomato plant leaves in a greenhouse, morning light, dew drops visible on leaves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa704U1cLinJZTe6iC8hB4x1-UX3-9zVuHakOHaqXvCKYVpgs-i6FbU1rAUq8sWkD5gSMb8lYR-xfCMMNpvPfmDG6d2EWqSfFXp2uozEj1bTgnA076fu97kYa22N5OTSGY33VItFqsbQddiDS4mGGaOtiNfaeHoypX5BpjptdVvE7P7haZV07s57bgqiTEPnvtuLfi1PQNGlSvn7K7KqtrUuvl9ilvE3idZCVKYyd6Nni_6zgtIhdAIfafHyNJOhuGpwx8_iiKYh1q"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Tomato</h3>
+<p class="text-sm text-on-surface-variant font-medium">Oct 05, 2025</p>
+</div>
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Stable</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-base" data-icon="location_on">location_on</span>
+<span class="text-sm">Greenhouse A</span>
+</div>
+</div>
+<div class="pr-2">
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Report Card 4: Warning -->
+<div class="bg-surface-container-lowest rounded-full p-4 flex items-center gap-4 group hover:bg-surface-container-low transition-all duration-300 cursor-pointer shadow-sm">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img alt="Maize Pest" class="w-full h-full object-cover" data-alt="detail of a corn stalk leaf with irregular chew marks from a caterpillar, outdoor farm setting, afternoon sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0A6J3NLVaScDS7mcBRkm8ymq5NCm0TVXrWd_lZpACxeoLnSiDtpvh4eLI6rUnLo0yg0PvPWbtZCAg1XRL6AI6oSnygoRAt26wxF-5R7g5DV7I_4HZtDwKXWmtQGhXHZAEMEgbGns3G-kEokqOx9XXk7p5f74s1u-yTHNI8fD8TWP5gUVz69BrgU4pDfgRK5ItSloPQMGxr_UeTwjkBJfJ2h4LP4PEx_zwhRQcjM9RVaS0964mJgULAoWalC1eQlCv9ijukNKlraZq"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Maize</h3>
+<p class="text-sm text-on-surface-variant font-medium">Sep 28, 2025</p>
+</div>
+<span class="bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Warning</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-base" data-icon="location_on">location_on</span>
+<span class="text-sm">South Border</span>
+</div>
+</div>
+<div class="pr-2">
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Asymmetric Editorial Section -->
+<div class="mt-16 mb-12 flex flex-col md:flex-row gap-8 items-center bg-primary-fixed rounded-full p-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full -mr-20 -mt-20"></div>
+<div class="relative z-10 flex-1">
+<h2 class="text-2xl font-bold text-on-primary-fixed leading-tight">Need expert help for a specific report?</h2>
+<p class="text-on-primary-fixed-variant mt-2">Connect with our regional agronomists for a detailed analysis of your field history.</p>
+<button class="mt-6 bg-primary text-on-primary px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition-all active:scale-95">Consult Agronomist</button>
+</div>
+<div class="md:w-1/3 flex justify-end">
+<div class="w-32 h-32 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center border-4 border-white/50">
+<span class="material-symbols-outlined text-5xl text-primary" data-icon="support_agent">support_agent</span>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#f9f9f9]/80 dark:bg-[#1a1c1c]/80 backdrop-blur-md border-t border-[#bfcaba]/15 shadow-[0px_-12px_32px_rgba(26,28,28,0.06)]">
+<div class="flex justify-around items-center w-full px-2 py-3">
+<a class="flex flex-col items-center justify-center text-[#1a1c1c] dark:text-[#bfcaba] px-5 py-2 hover:bg-[#f3f3f4] dark:hover:bg-[#2e2e2e] rounded-xl transition-all active:scale-90 duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Lexend'] text-[11px] font-medium tracking-wide uppercase mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#a3f69c] dark:bg-[#0d631b] text-[#0d631b] dark:text-[#ffffff] rounded-xl px-5 py-2 active:scale-90 duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="assignment" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-['Lexend'] text-[11px] font-medium tracking-wide uppercase mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1a1c1c] dark:text-[#bfcaba] px-5 py-2 hover:bg-[#f3f3f4] dark:hover:bg-[#2e2e2e] rounded-xl transition-all active:scale-90 duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-['Lexend'] text-[11px] font-medium tracking-wide uppercase mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1a1c1c] dark:text-[#bfcaba] px-5 py-2 hover:bg-[#f3f3f4] dark:hover:bg-[#2e2e2e] rounded-xl transition-all active:scale-90 duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Lexend'] text-[11px] font-medium tracking-wide uppercase mt-1">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>

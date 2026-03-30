@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PestAlert Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#7f2448",
+              "inverse-on-surface": "#f0f1f1",
+              "on-error": "#ffffff",
+              "error": "#ba1a1a",
+              "outline-variant": "#bfcaba",
+              "on-surface": "#1a1c1c",
+              "surface-variant": "#e2e2e2",
+              "background": "#f9f9f9",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#ffb1c7",
+              "secondary-fixed-dim": "#e7bdb1",
+              "surface-container-high": "#e8e8e8",
+              "surface-dim": "#dadada",
+              "secondary-container": "#fed3c7",
+              "inverse-primary": "#88d982",
+              "error-container": "#ffdad6",
+              "on-primary-fixed": "#002204",
+              "on-secondary-fixed-variant": "#5d4037",
+              "on-primary-fixed-variant": "#005312",
+              "inverse-surface": "#2f3131",
+              "tertiary": "#923357",
+              "primary": "#0d631b",
+              "on-secondary-container": "#795950",
+              "primary-fixed": "#a3f69c",
+              "on-tertiary": "#ffffff",
+              "on-background": "#1a1c1c",
+              "tertiary-container": "#b14b6f",
+              "on-primary-container": "#cbffc2",
+              "surface-bright": "#f9f9f9",
+              "on-primary": "#ffffff",
+              "surface": "#f9f9f9",
+              "on-secondary-fixed": "#2c160e",
+              "primary-container": "#2e7d32",
+              "on-surface-variant": "#40493d",
+              "surface-tint": "#1b6d24",
+              "primary-fixed-dim": "#88d982",
+              "on-tertiary-container": "#ffedf0",
+              "secondary": "#77574d",
+              "on-tertiary-fixed": "#3f001c",
+              "on-secondary": "#ffffff",
+              "outline": "#707a6c",
+              "on-error-container": "#93000a",
+              "surface-container-low": "#f3f3f4",
+              "surface-container-highest": "#e2e2e2",
+              "surface-container": "#eeeeee",
+              "tertiary-fixed": "#ffd9e2",
+              "secondary-fixed": "#ffdbd0"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Lexend', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9f9] dark:bg-slate-950 flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<img alt="PestAlert Logo" class="w-8 h-8 object-contain" data-alt="minimalist logo of a stylised green leaf with a subtle alert icon in professional emerald green" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApi5I_Ffd629y7EBJBpzMij5bj3E_karSaExyyoDU0xFDpmCQQyyFNhfJFiSZozlL-JXeY7ImszCRWQom10L6c4FrjcRL7ItP_kIwx2iHKdf5ksbSN09Z5cnq1xOxOBe9p_BotCQLaslLWxpQ1zWgAsbeJqpWGgufh7seGBhTsdbWYmabLlzcuYxVIud9b3aigWURBFKkSDi3wmZKorORNjntc-ol0hLNFwhLI95ATQP5GE_AE1Y-Fx5Smm-JhSKyQUOAimLwLnQbf"/>
+<h1 class="font-['Lexend'] font-bold text-lg tracking-tight text-[#0d631b] dark:text-green-500">PestAlert</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#e2e2e2] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="Profile" data-alt="Close-up portrait of Karthik Raja, a confident south asian man smiling, soft outdoor natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlaZ4-eEkccXOf6LNDabxk3ehQEFRdyosnloFvf6tA4DzKDHhVA_RlaMB2v6YaFw2w3wV_lRRg5Oc2SHguC1f_8KlUb3N7GYHutUHC5fAWB1BZVheHH_irFzJ8KGL_grKmptQB77zOEsc5qcc65QKzrjArqNriY9NzxLIVcu0kyjbNr0WRtPlspNcpCxi6jDC6UjGC3d4S9Gfue7RdXT2Yh2dJvV3S8zASMNuWRfCQ8WwF7qrvjcbcw0bPAOY9rULZ0Wwaf1wLItAv"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Profile Section -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-low p-6 flex items-center gap-6">
+<div class="relative">
+<img alt="Karthik Raja" class="w-24 h-24 rounded-full object-cover border-4 border-surface-container-lowest" data-alt="Professional headshot of Karthik Raja, south asian male in his late 20s, smiling warmly against a blurred natural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdbOTy-5qxrOaNzRGn-G7r2vfUn5ZyTZ9EsSClkirr3pPvWMO10_kkSuQhLON-q3BYANi0V6EQtbjINjOcFmde_83f3DN-4UZdSDKe5cHAB_qwRONtRLoqEpP3XrohkaIzymML_fUkVo89XCwYax2lGk8tYDqrF8XGNEUK2uJ293PyoiON7ydZGBFHiBnHYmdvCBmxMl-M-Rzzhd1PQ7SAHG7r_b5r9yNrL9iOCxuCOJldDp4PXK2AfIg6OInaYKN8DPJReB9NDDxI"/>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary p-2 rounded-full shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Karthik Raja</h2>
+<p class="text-on-surface-variant text-sm">Regional Agronomist • Premium Member</p>
+<div class="mt-2 inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px] mr-1" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    Verified Account
+                </div>
+</div>
+</section>
+<!-- Bento Grid Settings -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Language Selection -->
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between space-y-4">
+<div class="flex items-center justify-between">
+<div class="p-2 rounded-lg bg-secondary-container">
+<span class="material-symbols-outlined text-on-secondary-container">translate</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest text-outline">Language</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg mb-3">System Language</h3>
+<div class="flex bg-surface-container-high p-1 rounded-full">
+<button class="flex-1 py-2 text-sm font-bold rounded-full bg-surface-container-lowest text-primary shadow-sm">English</button>
+<button class="flex-1 py-2 text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors">தமிழ்</button>
+</div>
+</div>
+</div>
+<!-- Notification Settings -->
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between space-y-4">
+<div class="flex items-center justify-between">
+<div class="p-2 rounded-lg bg-tertiary-container/20">
+<span class="material-symbols-outlined text-tertiary">notifications_active</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest text-outline">Alerts</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg mb-1">Push Notifications</h3>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Get real-time alerts for pest outbreaks in your immediate zone.</p>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl">
+<span class="text-sm font-medium">Outbreak Alerts</span>
+<div class="w-12 h-6 bg-primary rounded-full relative flex items-center px-1">
+<div class="w-4 h-4 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Offline Map Data -->
+<div class="md:col-span-2 bg-surface-container-low p-6 rounded-xl relative overflow-hidden">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-lg bg-primary-fixed">
+<span class="material-symbols-outlined text-primary">map</span>
+</div>
+<h3 class="font-headline font-bold text-lg">Offline Map Data</h3>
+</div>
+<p class="text-sm text-on-surface-variant max-w-md">Download high-resolution crop health maps for regions with poor cellular connectivity. Use in the field without internet.</p>
+<div class="flex items-center gap-4 pt-2">
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+<span class="text-xs font-bold text-primary">1.2 GB / 2 GB</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                        Manage Storage
+                    </button>
+</div>
+<!-- Abstract visual representation of a map pattern background -->
+<div class="absolute right-[-20px] top-[-20px] opacity-[0.03] pointer-events-none">
+<span class="material-symbols-outlined text-[200px]">grid_4x4</span>
+</div>
+</div>
+<!-- Account Settings List -->
+<div class="md:col-span-2 space-y-2">
+<h3 class="text-xs font-bold uppercase tracking-widest text-outline px-2 mb-4">Account &amp; Privacy</h3>
+<div class="bg-surface-container-lowest hover:bg-surface-container-highest transition-colors cursor-pointer p-5 rounded-xl flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">lock</span>
+<div>
+<p class="font-bold text-on-surface">Privacy &amp; Security</p>
+<p class="text-xs text-on-surface-variant">Two-factor authentication and data sharing</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="bg-surface-container-lowest hover:bg-surface-container-highest transition-colors cursor-pointer p-5 rounded-xl flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">payments</span>
+<div>
+<p class="font-bold text-on-surface">Billing &amp; Subscription</p>
+<p class="text-xs text-on-surface-variant">Manage your Pro plan and invoices</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="bg-surface-container-lowest hover:bg-surface-container-highest transition-colors cursor-pointer p-5 rounded-xl flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-error">logout</span>
+<div>
+<p class="font-bold text-error">Log Out</p>
+<p class="text-xs text-on-surface-variant">Exit the PestAlert application</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center pb-12">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline-variant">PestAlert v4.2.0 • Editorial Edition</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#f9f9f9]/80 dark:bg-slate-950/80 backdrop-blur-md border-t border-[#bfcaba]/15 shadow-[0px_-4px_16px_rgba(26,28,28,0.04)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#0d631b] dark:hover:text-green-400 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Public_Sans'] font-medium text-[11px] uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#0d631b] dark:hover:text-green-400 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Public_Sans'] font-medium text-[11px] uppercase tracking-wider mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#0d631b] dark:hover:text-green-400 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-['Public_Sans'] font-medium text-[11px] uppercase tracking-wider mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#a3f69c] dark:bg-green-900/40 text-[#0d631b] dark:text-green-300 rounded-xl px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-['Public_Sans'] font-medium text-[11px] uppercase tracking-wider mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0d631b</color>
+    <color name="on_primary">#ffffff</color>
+    <color name="primary_container">#2e7d32</color>
+    <color name="on_primary_container">#cbffc2</color>
+    <color name="secondary">#77574d</color>
+    <color name="on_secondary">#ffffff</color>
+    <color name="secondary_container">#fed3c7</color>
+    <color name="on_secondary_container">#795950</color>
+    <color name="tertiary">#923357</color>
+    <color name="on_tertiary">#ffffff</color>
+    <color name="tertiary_container">#b14b6f</color>
+    <color name="on_tertiary_container">#ffedf0</color>
+    <color name="error">#ba1a1a</color>
+    <color name="on_error">#ffffff</color>
+    <color name="error_container">#ffdad6</color>
+    <color name="on_error_container">#93000a</color>
+    <color name="background">#f9f9f9</color>
+    <color name="on_background">#1a1c1c</color>
+    <color name="surface">#f9f9f9</color>
+    <color name="on_surface">#1a1c1c</color>
+    <color name="surface_variant">#e2e2e2</color>
+    <color name="on_surface_variant">#40493d</color>
+    <color name="outline">#707a6c</color>
+
+    <color name="white">#ffffff</color>
+    <color name="black">#000000</color>
+
+    <color name="stable">#0d631b</color>
+    <color name="warning">#77574d</color>
+    <color name="critical">#ba1a1a</color>
+</resources>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#5d4037",
+              "surface-tint": "#1b6d24",
+              "surface-container-highest": "#e2e2e2",
+              "primary-container": "#2e7d32",
+              "on-tertiary-fixed-variant": "#7f2448",
+              "inverse-primary": "#88d982",
+              "tertiary": "#923357",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#40493d",
+              "tertiary-container": "#b14b6f",
+              "error-container": "#ffdad6",
+              "surface-container-low": "#f3f3f4",
+              "surface-dim": "#dadada",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "secondary-fixed": "#ffdbd0",
+              "background": "#f9f9f9",
+              "secondary": "#77574d",
+              "primary-fixed": "#a3f69c",
+              "on-primary-fixed": "#002204",
+              "error": "#ba1a1a",
+              "on-error-container": "#93000a",
+              "surface-bright": "#f9f9f9",
+              "outline": "#707a6c",
+              "tertiary-fixed": "#ffd9e2",
+              "on-tertiary-container": "#ffedf0",
+              "surface-variant": "#e2e2e2",
+              "surface-container": "#eeeeee",
+              "on-surface": "#1a1c1c",
+              "secondary-fixed-dim": "#e7bdb1",
+              "primary": "#0d631b",
+              "on-primary-container": "#cbffc2",
+              "inverse-surface": "#2f3131",
+              "on-tertiary-fixed": "#3f001c",
+              "on-error": "#ffffff",
+              "on-secondary-fixed": "#2c160e",
+              "on-background": "#1a1c1c",
+              "tertiary-fixed-dim": "#ffb1c7",
+              "outline-variant": "#bfcaba",
+              "surface": "#f9f9f9",
+              "secondary-container": "#fed3c7",
+              "on-secondary-container": "#795950",
+              "on-secondary": "#ffffff",
+              "primary-fixed-dim": "#88d982",
+              "on-primary-fixed-variant": "#005312",
+              "on-primary": "#ffffff",
+              "inverse-on-surface": "#f0f1f1"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .asymmetric-padding {
+            padding-left: 10%;
+            padding-right: 5%;
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopAppBar from COMPONENTS_15 -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f9f9] dark:bg-slate-950 shadow-none border-b border-[#f3f3f4] dark:border-slate-900 flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="PestAlert Brand Logo" class="w-10 h-10 object-contain active:scale-95 duration-150" src="https://lh3.googleusercontent.com/aida/ADBb0ugBFKIkdym9WxdGrDFYZarcjg78NBL_URR3tEivb-46OCTb7iyPzH2dRS_i15_QJDZfK9pVuwCrMPBKN4GzFPZaZ53wdS1jkothh76QD0elRTwWt6nezhxVDGVpTmPoaQDAhnoaFjCxU9yDoXlX-coAoxQBQ17YMQDCptx_LCEBnaxyhDT3ivg_raXtI_MTwMcvIACRycj3quZJekEKfHE0X3pNhuEn6j9-XRtqQpKKTdfQRv_FEHoJRD4"/>
+<h1 class="font-['Lexend'] font-extrabold text-xl tracking-tight text-[#0d631b] dark:text-green-500 uppercase">PestAlert</h1>
+</div>
+<div class="flex items-center gap-4">
+<!-- Language toggle removed per request -->
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-[#e2e2e2] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[#1a1c1c] dark:text-slate-400" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 min-h-screen">
+<div class="max-w-4xl mx-auto px-6 lg:px-12">
+<!-- Editorial Header Section -->
+<section class="mb-12">
+<span class="font-headline font-extrabold text-primary tracking-[0.2em] text-sm mb-2 block uppercase">New Incident</span>
+<h2 class="font-headline font-black text-4xl lg:text-5xl text-on-surface leading-tight uppercase">Create Pest Report</h2>
+<div class="mt-8 flex items-center gap-4">
+<!-- Step Indicator -->
+<div class="flex items-center gap-3">
+<div class="w-10 h-1 bg-primary rounded-full"></div>
+<div class="w-10 h-1 bg-primary-fixed rounded-full"></div>
+<div class="w-10 h-1 bg-primary-fixed rounded-full"></div>
+</div>
+<span class="text-xs font-headline font-bold tracking-widest text-outline">STEP 01/03</span>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+<!-- Main Form Column -->
+<div class="md:col-span-8 space-y-10">
+<!-- Field Inputs -->
+<div class="space-y-6">
+<div class="group">
+<label class="block font-headline text-xs font-bold text-outline tracking-wider mb-2 uppercase">Crop Name</label>
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-transparent focus:border-primary focus:ring-0 px-0 py-4 text-xl font-headline placeholder:text-stone-400 transition-all" placeholder="e.g., Paddy" type="text"/>
+</div>
+<div class="group">
+<label class="block font-headline text-xs font-bold text-outline tracking-wider mb-2 uppercase">Pest Name</label>
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-transparent focus:border-primary focus:ring-0 px-0 py-4 text-xl font-headline placeholder:text-stone-400 transition-all" placeholder="e.g., Stem Borer" type="text"/>
+</div>
+</div>
+<!-- Severity Level Bento - Preserved -->
+<div class="bg-surface-container-low p-8 rounded-full border-none">
+<label class="block font-headline text-xs font-bold text-outline tracking-wider mb-6 uppercase">Severity Level</label>
+<div class="grid grid-cols-5 gap-2">
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-container-lowest hover:bg-green-50 transition-colors border-b-2 border-green-600">
+<span class="material-symbols-outlined text-green-600" data-icon="check_circle">check_circle</span>
+<span class="font-headline text-[10px] font-bold uppercase">Low</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-container-lowest hover:bg-stone-50 transition-colors">
+<span class="material-symbols-outlined text-[#827717]" data-icon="warning">warning</span>
+<span class="font-headline text-[10px] font-bold uppercase">Mild</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-container-lowest hover:bg-stone-50 transition-colors">
+<span class="material-symbols-outlined text-yellow-500" data-icon="report_problem">report_problem</span>
+<span class="font-headline text-[10px] font-bold uppercase">Alert</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-container-lowest hover:bg-stone-50 transition-colors">
+<span class="material-symbols-outlined text-orange-500" data-icon="priority_high">priority_high</span>
+<span class="font-headline text-[10px] font-bold uppercase">High</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl bg-tertiary text-on-tertiary shadow-lg">
+<span class="material-symbols-outlined" data-icon="dangerous" style="font-variation-settings: 'FILL' 1;">dangerous</span>
+<span class="font-headline text-[10px] font-bold uppercase">Critical</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Column (Evidence & Location) -->
+<div class="md:col-span-4 space-y-8">
+<!-- Visual Evidence -->
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm">
+<label class="block font-headline text-xs font-bold text-outline tracking-wider mb-4 uppercase">Visual Evidence</label>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square bg-surface-container-highest flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-outline-variant/30">
+<span class="material-symbols-outlined text-4xl text-primary mb-3" data-icon="add_a_photo">add_a_photo</span>
+<span class="font-headline text-sm font-bold text-on-surface">Capture Photo</span>
+<p class="text-[10px] text-outline mt-1 px-4 leading-tight">Ensure clear view of pest and leaf damage</p>
+</div>
+</div>
+<!-- GPS Card -->
+<div class="bg-primary-container p-6 rounded-full text-on-primary-container">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="bg-on-primary-container/20 px-2 py-1 rounded text-[10px] font-black uppercase tracking-tighter">Stable</div>
+</div>
+<div class="font-headline font-bold text-lg mb-1">11.1271° N</div>
+<div class="font-headline font-bold text-lg">78.6569° E</div>
+<div class="mt-4 pt-4 border-t border-on-primary-container/10 flex items-center justify-between">
+<span class="text-[10px] font-bold opacity-70 uppercase">Tiruchirappalli, TN</span>
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="mt-16 flex justify-end items-center gap-6">
+<button class="text-on-surface-variant font-headline font-bold text-sm tracking-wider uppercase flex items-center gap-2">
+                    Cancel
+                </button>
+<button class="bg-primary text-on-primary px-10 py-5 rounded-full font-headline font-black text-lg flex items-center gap-4 shadow-xl active:scale-95 transition-all">
+                    Generate Report
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar from COMPONENTS_15 -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#f9f9f9]/80 dark:bg-slate-950/80 backdrop-blur-md z-50 rounded-t-xl border-t border-[#bfcaba]/15 shadow-[0px_-4px_16px_rgba(26,28,28,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Public_Sans'] font-medium text-[11px] uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#a3f69c] dark:bg-green-900/40 text-[#0d631b] dark:text-green-300 rounded-xl px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Public_Sans'] font-medium text-[11px] uppercase tracking-wider mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-['Public_Sans'] font-medium text-[11px] uppercase tracking-wider mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Public_Sans'] font-medium text-[11px] uppercase tracking-wider mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

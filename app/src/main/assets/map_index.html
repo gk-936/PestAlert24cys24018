@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>PestAlert Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        #map { height: 100vh; width: 100vw; z-index: 0; }
+        .leaflet-control-attribution { display: none; }
+        .user-location-marker {
+            width: 16px;
+            height: 16px;
+            background: #4285F4;
+            border: 2px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(66, 133, 244, 0.6);
+        }
+        .pulse {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: rgba(66, 133, 244, 0.2);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            top: -8px;
+            left: -8px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        .custom-marker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="m-0 p-0 overflow-hidden font-sans">
+    <div id="map"></div>
+
+    <!-- UI Overlay -->
+    <div class="fixed top-4 right-4 flex flex-col gap-3 z-[1000]">
+        <button id="toggleLayer" class="w-12 h-12 bg-white text-gray-700 rounded-xl shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+            <span class="material-symbols-outlined">layers</span>
+        </button>
+        <button id="centerLocation" class="w-12 h-12 bg-white text-primary rounded-xl shadow-lg flex items-center justify-center active:scale-90 transition-transform" style="color: #0d631b;">
+            <span class="material-symbols-outlined">my_location</span>
+        </button>
+    </div>
+
+    <script>
+        var map = L.map('map', { zoomControl: false, attributionControl: false }).setView([10.7905, 78.7047], 13);
+
+        var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        var bhuvanSatellite = L.tileLayer.wms('https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms', {
+            layers: 'satellite',
+            format: 'image/jpeg',
+            transparent: false,
+            version: '1.1.1'
+        });
+
+        var currentLayer = 'osm';
+        var userMarker = null;
+        var markersLayer = L.layerGroup().addTo(map);
+
+        document.getElementById('toggleLayer').addEventListener('click', function() {
+            if (currentLayer === 'osm') {
+                map.removeLayer(osm);
+                map.addLayer(bhuvanSatellite);
+                currentLayer = 'satellite';
+                this.classList.add('bg-green-100');
+            } else {
+                map.removeLayer(bhuvanSatellite);
+                map.addLayer(osm);
+                currentLayer = 'osm';
+                this.classList.remove('bg-green-100');
+            }
+        });
+
+        document.getElementById('centerLocation').addEventListener('click', function() {
+            if (userMarker) {
+                map.setView(userMarker.getLatLng(), 16, { animate: true });
+            }
+        });
+
+        function updateUserLocation(lat, lng) {
+            var latlng = [lat, lng];
+            if (!userMarker) {
+                userMarker = L.marker(latlng, {
+                    icon: L.divIcon({
+                        className: 'custom-marker',
+                        html: '<div class="pulse"></div><div class="user-location-marker"></div>',
+                        iconSize: [20, 20]
+                    }),
+                    zIndexOffset: 1000
+                }).addTo(map);
+                map.setView(latlng, 15);
+            } else {
+                userMarker.setLatLng(latlng);
+            }
+        }
+
+        function showMarkers(reportsJson) {
+            var reports = JSON.parse(reportsJson);
+            markersLayer.clearLayers();
+            reports.forEach(report => {
+                var color = '#0d631b'; // stable
+                var iconName = 'check_circle';
+                
+                if (report.severity >= 4) {
+                    color = '#ba1a1a'; // critical
+                    iconName = 'warning';
+                } else if (report.severity >= 3) {
+                    color = '#77574d'; // warning
+                    iconName = 'report_problem';
+                }
+
+                var customIcon = L.divIcon({
+                    className: 'custom-marker',
+                    html: `<div class="relative bg-[${color}] text-white w-8 h-8 rounded-full rounded-bl-none rotate-45 flex items-center justify-center shadow-lg border-2 border-white">
+                                <span class="material-symbols-outlined -rotate-45 text-sm" style="font-variation-settings: 'FILL' 1;">${iconName}</span>
+                           </div>`,
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32]
+                });
+
+                var marker = L.marker([report.latitude, report.longitude], { icon: customIcon }).addTo(markersLayer);
+
+                marker.on('click', function() {
+                    if (window.AndroidBridge) {
+                        window.AndroidBridge.openReport(report.id);
+                    }
+                });
+            });
+        }
+
+        // Initial check for markers if passed via injection
+        window.onload = function() {
+            if (window.AndroidBridge) {
+                window.AndroidBridge.onMapReady();
+            }
+        };
+    </script>
+</body>
+</html>

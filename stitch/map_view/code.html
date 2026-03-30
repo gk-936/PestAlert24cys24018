@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PestAlert - Field Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed": "#2c160e",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#5d4037",
+                        "primary-fixed-dim": "#88d982",
+                        "inverse-on-surface": "#f0f1f1",
+                        "tertiary": "#923357",
+                        "surface-bright": "#f9f9f9",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-fixed-dim": "#e7bdb1",
+                        "on-secondary-container": "#795950",
+                        "on-surface-variant": "#40493d",
+                        "secondary-container": "#fed3c7",
+                        "on-tertiary-fixed": "#3f001c",
+                        "on-primary-container": "#cbffc2",
+                        "secondary-fixed": "#ffdbd0",
+                        "surface-tint": "#1b6d24",
+                        "on-primary-fixed": "#002204",
+                        "on-background": "#1a1c1c",
+                        "background": "#f9f9f9",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb1c7",
+                        "primary": "#0d631b",
+                        "inverse-surface": "#2f3131",
+                        "surface-variant": "#e2e2e2",
+                        "primary-fixed": "#a3f69c",
+                        "surface-dim": "#dadada",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eeeeee",
+                        "surface-container-low": "#f3f3f4",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "on-primary-fixed-variant": "#005312",
+                        "tertiary-fixed": "#ffd9e2",
+                        "tertiary-container": "#b14b6f",
+                        "outline-variant": "#bfcaba",
+                        "outline": "#707a6c",
+                        "primary-container": "#2e7d32",
+                        "secondary": "#77574d",
+                        "on-tertiary-fixed-variant": "#7f2448",
+                        "on-tertiary-container": "#ffedf0",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#88d982",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1a1c1c"
+                    },
+                    fontFamily: {
+                        "headline": ["Lexend"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(to bottom, rgba(249, 249, 249, 0.9) 0%, rgba(249, 249, 249, 0) 15%, rgba(249, 249, 249, 0) 85%, rgba(249, 249, 249, 0.9) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface select-none overflow-hidden">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-6 py-4 bg-[#f9f9f9]/80 dark:bg-[#1a1c1c]/80 backdrop-blur-md z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0d631b] dark:text-[#a3f69c] text-2xl" data-icon="pest_control">pest_control</span>
+<h1 class="font-lexend font-black text-[#0d631b] dark:text-[#a3f69c] text-xl tracking-tight">PestAlert</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#e2e2e2] transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#404943]" data-icon="search">search</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-primary-fixed overflow-hidden">
+<img alt="User Profile Avatar" data-alt="close-up portrait of a smiling South Asian farmer wearing a traditional turban against a blurred field background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAixA0Lkv56NMVuhv_Ty5L3kCg7g0cHC3m2EXkfbx88A5_jzaTCKf7qf29k5XgzqKGPYGDQAPqrdHAMElgg0NReDJ0yfauuiOOa7Xm5Ec8NqR-RPTHe2mEAQLdFl_jR7ufA_WDK_ravT6sYuyWFWZLxCiiwU01gH6thPymlGSUVxdKXT26W4V01Cqnq6CRmqYM2HeoO2AQu9_lEX93ibSsf0xS4bZjWdwSv9x2I5N7DU8ys9b63Erk7xMqucDvwIHjz62jwCPetQMdE"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas: Full Screen Map -->
+<main class="relative h-screen w-full pt-16 pb-24">
+<!-- Interactive Map Mockup -->
+<div class="absolute inset-0 z-0">
+<img alt="Satellite view of agricultural fields" class="w-full h-full object-cover grayscale-[0.2] brightness-[0.9] contrast-[1.1]" data-alt="high-resolution satellite imagery of sprawling emerald green paddy fields and coconut groves with geometric irrigation channels and rural roads" data-location="Madurai, India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7NC_i3sTaJdvqAMo2IPWdPrII_3rN6U8YAhw-Vx2zl9nYx7GrldkDLFFOeb1DxjStM3Ir73Q8FVUI9DY2RUHfBO2ZkrtOuFcwgZioB3C67rojQ04qT0w_lkax8RmI5tu7JA665H7E4z5soD5xtKH_xyLa5C9DBX7VbEiWRqOPV2xQxnws6hsymq58aB6IHQgVSCMkYWdkam7VF5LIUOR18Y7plYIr08eekcMo5d-M56BiqsbJSJIZUho4WInWZgRnOhZI_c4W8NKf"/>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- Map Markers (Pins) -->
+<!-- Critical Red Pin -->
+<div class="absolute top-[40%] left-[30%] -translate-x-1/2 -translate-y-1/2 cursor-pointer group">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-12 h-12 bg-error/30 rounded-full animate-ping"></div>
+<div class="relative bg-error text-on-error w-8 h-8 rounded-full rounded-bl-none rotate-45 flex items-center justify-center shadow-lg border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined -rotate-45 text-sm" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+</div>
+<!-- Warning Orange Pin -->
+<div class="absolute top-[55%] left-[65%] -translate-x-1/2 -translate-y-1/2 cursor-pointer">
+<div class="relative bg-secondary text-on-secondary-fixed w-8 h-8 rounded-full rounded-bl-none rotate-45 flex items-center justify-center shadow-lg border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined -rotate-45 text-sm" data-icon="report_problem" style="font-variation-settings: 'FILL' 1;">report_problem</span>
+</div>
+</div>
+<!-- Stable Green Pin -->
+<div class="absolute top-[25%] left-[75%] -translate-x-1/2 -translate-y-1/2 cursor-pointer">
+<div class="relative bg-primary text-on-primary w-8 h-8 rounded-full rounded-bl-none rotate-45 flex items-center justify-center shadow-lg border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined -rotate-45 text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Top Floating Filter Bar -->
+<div class="absolute top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-30">
+<div class="bg-surface-container-lowest/90 backdrop-blur-md rounded-full px-2 py-2 shadow-xl flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="flex-shrink-0 px-5 py-2 bg-primary text-on-primary rounded-full font-headline font-semibold text-sm">All Crops</button>
+<button class="flex-shrink-0 px-5 py-2 bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest rounded-full font-headline font-medium text-sm transition-colors">Paddy</button>
+<button class="flex-shrink-0 px-5 py-2 bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest rounded-full font-headline font-medium text-sm transition-colors">Coconut</button>
+<button class="flex-shrink-0 px-5 py-2 bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest rounded-full font-headline font-medium text-sm transition-colors">Sugarcane</button>
+</div>
+</div>
+<!-- Floating UI Elements -->
+<div class="absolute bottom-32 right-6 flex flex-col gap-4 z-40">
+<!-- Location Button -->
+<button class="w-12 h-12 bg-surface-container-lowest text-primary rounded-xl shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="my_location">my_location</span>
+</button>
+<!-- Map Type Switcher -->
+<button class="w-12 h-12 bg-surface-container-lowest text-on-surface-variant rounded-xl shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+</button>
+</div>
+<!-- Details Slide-up Sheet (Preview Card) -->
+<div class="absolute bottom-28 left-1/2 -translate-x-1/2 w-[92%] max-w-lg z-40">
+<div class="bg-surface-container-lowest rounded-3xl shadow-2xl p-5 border-t border-outline-variant/10">
+<div class="flex items-start justify-between mb-4">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-2xl bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="bug_report">bug_report</span>
+</div>
+<div>
+<span class="inline-block px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-widest rounded mb-1">Critical Alert</span>
+<h3 class="font-headline font-bold text-lg text-on-surface">Brown Plant Hopper</h3>
+<p class="text-xs text-on-surface-variant font-medium">Reported 14m ago • Block B-12</p>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-5">
+<div class="bg-surface-container-low p-3 rounded-2xl">
+<p class="text-[10px] text-outline font-bold uppercase tracking-wider mb-1">Affected Area</p>
+<p class="font-headline font-semibold text-on-surface">2.4 Hectares</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-2xl">
+<p class="text-[10px] text-outline font-bold uppercase tracking-wider mb-1">Crop Stage</p>
+<p class="font-headline font-semibold text-on-surface">Flowering</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-2xl font-headline font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                    View Full Advisory
+                    <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Global FAB -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-[0px_12px_32px_rgba(13,99,27,0.3)] flex items-center justify-center z-50 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#f9f9f9]/90 dark:bg-[#1a1c1c]/90 backdrop-blur-lg shadow-[0px_-12px_32px_rgba(26,28,28,0.06)] rounded-t-[2rem]">
+<!-- Dashboard Tab -->
+<button class="flex flex-col items-center justify-center text-[#404943] dark:text-[#bfcaba] px-5 py-2 hover:bg-[#f3f3f4] dark:hover:bg-[#2e3131] active:scale-90 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-public-sans text-[11px] font-semibold uppercase tracking-widest mt-1">Dashboard</span>
+</button>
+<!-- Reports Tab -->
+<button class="flex flex-col items-center justify-center text-[#404943] dark:text-[#bfcaba] px-5 py-2 hover:bg-[#f3f3f4] dark:hover:bg-[#2e3131] active:scale-90 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-public-sans text-[11px] font-semibold uppercase tracking-widest mt-1">Reports</span>
+</button>
+<!-- Map Tab (Active) -->
+<button class="flex flex-col items-center justify-center bg-[#a3f69c] dark:bg-[#0d631b] text-[#0d631b] dark:text-[#ffffff] rounded-2xl px-5 py-2 active:scale-90 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-public-sans text-[11px] font-semibold uppercase tracking-widest mt-1">Map</span>
+</button>
+<!-- Settings Tab -->
+<button class="flex flex-col items-center justify-center text-[#404943] dark:text-[#bfcaba] px-5 py-2 hover:bg-[#f3f3f4] dark:hover:bg-[#2e3131] active:scale-90 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-public-sans text-[11px] font-semibold uppercase tracking-widest mt-1">Settings</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">PestAlert</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_reports">Reports</string>
+    <string name="title_map">Map</string>
+    <string name="title_settings">Settings</string>
+
+    <string name="label_crop">Crop Name</string>
+    <string name="label_pest">Pest Name</string>
+    <string name="label_severity">Severity Level</string>
+    <string name="label_location">Location</string>
+    <string name="label_evidence">Visual Evidence</string>
+
+    <string name="btn_generate_report">Generate Report</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_capture">Capture Photo</string>
+
+    <string name="severity_low">Low</string>
+    <string name="severity_mild">Mild</string>
+    <string name="severity_alert">Alert</string>
+    <string name="severity_high">High</string>
+    <string name="severity_critical">Critical</string>
+
+    <string name="field_intelligence">Field Intelligence</string>
+    <string name="recent_observations">Recent Observations</string>
+    <string name="network_status">Network Status</string>
+    <string name="active_alerts">Active Alerts</string>
+</resources>
